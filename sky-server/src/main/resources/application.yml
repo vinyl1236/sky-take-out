@@ -1,0 +1,73 @@
+server:
+  port: 8080
+
+spring:
+  config:
+    # 从项目根目录/上级目录读取本地 .env（已被 .gitignore 忽略）
+    import:
+      - optional:file:./.env[.properties]
+      - optional:file:../.env[.properties]
+  profiles:
+    active: dev
+  main:
+    allow-circular-references: true
+  datasource:
+    druid:
+      driver-class-name: ${sky.datasource.driver-class-name}
+      url: jdbc:mysql://${sky.datasource.host}:${sky.datasource.port}/${sky.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+      username: ${sky.datasource.username}
+      password: ${sky.datasource.password}
+  redis:
+    host: ${sky.redis.host}
+    port: ${sky.redis.port}
+    password: ${sky.redis.password}
+    database: ${sky.redis.database}
+
+mybatis:
+  #mapper配置文件
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.sky.entity
+  configuration:
+    #开启驼峰命名
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com:
+      sky:
+        mapper: debug
+        service: info
+        controller: info
+
+sky:
+  jwt:
+    # 设置jwt签名加密时使用的秘钥
+    admin-secret-key: itcast
+    # 设置jwt过期时间
+    admin-ttl: 7200000
+    # 设置前端传递过来的令牌名称
+    admin-token-name: token
+    user-secret-key: itheima
+    user-ttl: 7200000
+    user-token-name: authentication
+
+  wechat:
+    appid: ${sky.wechat.appid}
+    secret: ${sky.wechat.secret}
+  alioss:
+    endpoint: ${sky.alioss.endpoint}
+    access-key-id: ${sky.alioss.access-key-id}
+    access-key-secret: ${sky.alioss.access-key-secret}
+    bucket-name: ${sky.alioss.bucket-name}
+  shop:
+    # 店铺地址：用于百度地图地理编码，换算成店铺经纬度（请改成你家门店的真实地址）
+    address: 北京市海淀区上地十街10号
+    # 门店经纬度（可选，推荐）：在 https://api.map.baidu.com/lbsapi/getpoint/ 拾取坐标后填这里
+    # 填了就直接用经纬度，不再请求地理编码，门店位置最准
+    lng: ""
+    lat: ""
+    # 配送范围，单位：米（超出这个骑行距离就不允许下单）
+    range: 5000
+    # 百度地图开放平台「服务端」AK，去 https://lbsyun.baidu.com/ 申请后填这里
+    ak: ${SKY_MAP_AK:}
+

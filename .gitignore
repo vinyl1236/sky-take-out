@@ -1,0 +1,11 @@
+**/target/
+.idea
+*.iml
+*.class
+*Test.java
+**/test/
+
+# ==== 本地私密配置，切勿提交 ====
+/.env
+.env
+.env.local
